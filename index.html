@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge - Turn Your Skills Into Income</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        header p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: transform 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Problem Section */
+        .problem-section {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+        
+        .problem-section h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #2d3748;
+        }
+        
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .problem-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .problem-card h3 {
+            color: #e53e3e;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        /* Solution Section */
+        .solution-section {
+            padding: 60px 0;
+        }
+        
+        .solution-section h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #2d3748;
+        }
+        
+        .solution-intro {
+            text-align: center;
+            font-size: 1.2em;
+            color: #718096;
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 35px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .feature-card ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        .feature-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .feature-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        /* Community Section */
+        .community-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .community-section h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        .community-intro {
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
+        }
+        
+        .community-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .community-card {
+            background: rgba(255,255,255,0.15);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .community-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+        
+        .how-it-works h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #2d3748;
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            position: relative;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        .step h3 {
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+        
+        /* Pricing */
+        .pricing-section {
+            padding: 60px 0;
+        }
+        
+        .pricing-section h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #2d3748;
+        }
+        
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .pricing-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            transition: transform 0.3s;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: #667eea;
+        }
+        
+        .pricing-card.featured {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+        
+        .price {
+            font-size: 2.5em;
+            color: #667eea;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .pricing-features li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .pricing-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #48bb78;
+            font-weight: bold;
+        }
+        
+        /* CTA Section */
+        .final-cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .final-cta h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        .final-cta p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+        }
+        
+        .signup-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .signup-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1em;
+        }
+        
+        .signup-form button {
+            background: #2d3748;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .signup-form button:hover {
+            background: #1a202c;
+        }
+        
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .signup-form {
+                flex-direction: column;
+            }
+            
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>SkillBridge</h1>
+            <p>Turn Your Skills Into Real Income & Career Opportunities</p>
+            <p style="font-size: 1.1em; margin-bottom: 30px;">Learn by doing. Get paid. Build your future.</p>
+            <a href="#join" class="cta-button">Join Early Access</a>
+        </div>
+    </header>
+
+    <section class="problem-section">
+        <div class="container">
+            <h2>You've Learned the Skills. Now What?</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>😰 Can't Get Your First Client</h3>
+                    <p>You've completed courses and know the skills, but employers and clients don't trust you without experience. It's a frustrating catch-22.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>📄 Empty Portfolio</h3>
+                    <p>You need real projects to showcase, but you can't get projects without a portfolio. Where do you even start?</p>
+                </div>
+                <div class="problem-card">
+                    <h3>💬 Don't Know How to Pitch</h3>
+                    <p>You're great at the work, but pitching to clients, pricing your services, and handling negotiations feels overwhelming.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>🎯 No Clear Path</h3>
+                    <p>Endless job applications, fake postings, unpaid internships. You're working hard but not getting anywhere.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="solution-section">
+        <div class="container">
+            <h2>Your Bridge from Skills to Income</h2>
+            <p class="solution-intro">SkillBridge is not another course platform. We help you apply what you already know through real projects, mentorship, and a supportive peer community.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Real Project Experience</h3>
+                    <p>Work on industry-relevant micro-projects that you can proudly showcase in your portfolio.</p>
+                    <ul>
+                        <li>Curated real-world challenges</li>
+                        <li>Portfolio-ready deliverables</li>
+                        <li>Industry standard quality</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Expert Mentorship</h3>
+                    <p>Get personalized feedback and guidance from professionals who've been in your shoes.</p>
+                    <ul>
+                        <li>1-on-1 mentorship sessions</li>
+                        <li>Portfolio reviews</li>
+                        <li>Pitch practice & feedback</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💼</div>
+                    <h3>Job & Client Readiness</h3>
+                    <p>Learn how to pitch, price, and present yourself professionally to land paid opportunities.</p>
+                    <ul>
+                        <li>Pricing strategies</li>
+                        <li>Client communication</li>
+                        <li>Interview preparation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="community-section">
+        <div class="container">
+            <h2>🌟 Learn Together, Grow Together</h2>
+            <p class="community-intro">Join a vibrant community of students and early professionals who support each other's journey from learning to earning.</p>
+            
+            <div class="community-features">
+                <div class="community-card">
+                    <h3>🤝 Peer Collaboration</h3>
+                    <p>Team up with fellow learners on projects. Build together, learn from each other, and create work that stands out.</p>
+                </div>
+                
+                <div class="community-card">
+                    <h3>💬 Skill-Based Groups</h3>
+                    <p>Join specialized communities for designers, developers, marketers, and creators. Share knowledge and opportunities.</p>
+                </div>
+                
+                <div class="community-card">
+                    <h3>🎉 Peer Review System</h3>
+                    <p>Get honest feedback from peers working on similar projects. Review others' work and sharpen your own critical thinking.</p>
+                </div>
+                
+                <div class="community-card">
+                    <h3>🏆 Success Stories</h3>
+                    <p>Celebrate wins together. See what others are achieving and get inspired by real success stories from the community.</p>
+                </div>
+                
+                <div class="community-card">
+                    <h3>🔗 Opportunity Sharing</h3>
+                    <p>Members share freelance gigs, job openings, and project opportunities. Help each other find paid work.</p>
+                </div>
+                
+                <div class="community-card">
+                    <h3>📚 Resource Library</h3>
+                    <p>Access community-curated resources, templates, and guides. Learn from what's worked for others.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Join & Assess</h3>
+                    <p>Sign up and tell us about your skills and goals. We'll match you with relevant projects and peers.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Build Portfolio</h3>
+                    <p>Work on real projects with guidance from mentors and feedback from peers. Create work you're proud of.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Learn to Pitch</h3>
+                    <p>Master client communication, pricing strategies, and professional presentation through workshops and practice.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Land Opportunities</h3>
+                    <p>Access curated job postings and freelance opportunities. Apply with confidence using your portfolio and new skills.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing-section">
+        <div class="container">
+            <h2>Simple, Transparent Pricing</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <div class="price">₹199<span style="font-size: 0.4em; color: #718096;">/month</span></div>
+                    <ul class="pricing-features">
+                        <li>2 guided projects/month</li>
+                        <li>Community access</li>
+                        <li>Peer review system</li>
+                        <li>Resource library</li>
+                        <li>Basic portfolio builder</li>
+                    </ul>
+                    <a href="#join" class="cta-button" style="background: #667eea; color: white;">Get Started</a>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <h3>Pro</h3>
+                    <div class="price">₹399<span style="font-size: 0.4em; color: #718096;">/month</span></div>
+                    <ul class="pricing-features">
+                        <li>5 guided projects/month</li>
+                        <li>Priority community access</li>
+                        <li>2 mentor sessions/month</li>
+                        <li>Portfolio review</li>
+                        <li>Job opportunity alerts</li>
+                        <li>Pitch & pricing workshops</li>
+                    </ul>
+                    <a href="#join" class="cta-button" style="background: #667eea; color: white;">Most Popular</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Elite</h3>
+                    <div class="price">₹499<span style="font-size: 0.4em; color: #718096;">/month</span></div>
+                    <ul class="pricing-features">
+                        <li>Unlimited projects</li>
+                        <li>VIP community access</li>
+                        <li>4 mentor sessions/month</li>
+                        <li>1-on-1 career guidance</li>
+                        <li>Direct employer connects</li>
+                        <li>Premium job board access</li>
+                        <li>Success guarantee program</li>
+                    </ul>
+                    <a href="#join" class="cta-button" style="background: #667eea; color: white;">Go Elite</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta" id="join">
+        <div class="container">
+            <h2>Ready to Turn Your Skills Into Income?</h2>
+            <p>Join 500+ students who are already building their future</p>
+            <form class="signup-form" onsubmit="handleSubmit(event)">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Join Waitlist</button>
+            </form>
+            <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.8;">Limited spots available. Early members get lifetime discounts.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 SkillBridge. Empowering students to bridge the gap between learning and earning.</p>
+        </div>
+    </footer>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            const email = e.target.querySelector('input').value;
+            alert('Thanks for joining! We\'ll send you early access details to ' + email);
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>

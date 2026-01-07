@@ -361,6 +361,126 @@
             background: #1a202c;
         }
         
+        /* Contact Section */
+        .contact-section {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+        
+        .contact-section h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #2d3748;
+        }
+        
+        .contact-intro {
+            text-align: center;
+            font-size: 1.2em;
+            color: #718096;
+            margin-bottom: 50px;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .contact-info {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .contact-info h3 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        .contact-info p {
+            color: #718096;
+            margin-bottom: 20px;
+        }
+        
+        .team-contacts {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .team-contacts a {
+            color: #667eea;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background 0.3s;
+            font-size: 0.95em;
+        }
+        
+        .team-contacts a:hover {
+            background: #667eea15;
+        }
+        
+        .contact-form-box {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .contact-form-box h3 {
+            color: #2d3748;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+        }
+        
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .contact-form textarea {
+            resize: vertical;
+        }
+        
+        .contact-form button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .contact-form button:hover {
+            background: #5568d3;
+        }
+        
         /* Footer */
         footer {
             background: #2d3748;
@@ -591,9 +711,42 @@
         </div>
     </section>
 
+    <section class="contact-section">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <p class="contact-intro">Have questions? Want to learn more? Our team is here to help.</p>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>📧 Contact Us</h3>
+                    <p>Reach out to any of our team members:</p>
+                    <div class="team-contacts">
+                        <a href="mailto:a.kumar24@iimb.ac.in">a.kumar24@iimb.ac.in</a>
+                        <a href="mailto:aayush.mohod24@iimb.ac.in">aayush.mohod24@iimb.ac.in</a>
+                        <a href="mailto:palak.ulkande24@iimb.ac.in">palak.ulkande24@iimb.ac.in</a>
+                        <a href="mailto:utkarsh.gore24@iimb.ac.in">utkarsh.gore24@iimb.ac.in</a>
+                        <a href="mailto:vaansh.kumar24@iimb.ac.in">vaansh.kumar24@iimb.ac.in</a>
+                        <a href="mailto:vedant.agrawal24@iimb.ac.in">vedant.agrawal24@iimb.ac.in</a>
+                    </div>
+                </div>
+                
+                <div class="contact-form-box">
+                    <h3>Send Us a Message</h3>
+                    <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <textarea placeholder="Your Message" rows="5" required></textarea>
+                        <button type="submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <footer>
         <div class="container">
             <p>&copy; 2025 SkillBridge. Empowering students to bridge the gap between learning and earning.</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Built by IIM Bangalore Students</p>
         </div>
     </footer>
 
